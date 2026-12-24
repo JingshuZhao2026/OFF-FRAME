@@ -33,13 +33,14 @@ footer {
 
 h1 {
   font: bold clamp(20px, 3vw, 54px) Arial;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
   margin: 0;
 }
 
 i {
   font: italic 1.07em Georgia;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
   color: #f8e461;
 }
 
