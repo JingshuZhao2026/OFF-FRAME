@@ -1,18 +1,68 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Off Frame — A study in gaze & sound</title>
-<link rel=stylesheet href=style.css>
-<header><h1>OFF <i>FRAME</i></h1><small>A STUDY IN<br>GAZE & SOUND</small><nav><button id=cam>◎ Start eye tracking</button><button id=music>＋ Sound</button><button id=reset>Reset ↺</button></nav></header>
-<main>
-<figure id=warm><img class=photo src="media/xiaoyu-xie-1G991HzGUzI-unsplash.webp" alt="Sunlit noticeboard"><figcaption>01　/　AFTERGLOW</figcaption></figure>
-<figure id=cold><img class=photo src="media/dirtyface112-4yIdE0p5CZw-unsplash.webp" alt="Rooftop stairs"><figcaption>02　/　HIGH NOON</figcaption></figure>
-</main>
-<img id=apple class=obj src="media/Red Apple - 960x1057.webp" alt=Apple>
-<img id=star class=obj src="media/Golden Star - 960x960.webp" alt=Star>
-<img id=moon class=obj src="media/Moon - 900x898.webp" alt=Moon>
-<img id=runner class=obj src="media/Business Man - 1280x992.webp" alt=Runner>
-<img id=face class=obj src="media/Man Faces - 1280x960.webp" alt=Observer>
-<footer><span id=status>Pointer preview · Pass over to enlarge · Stay 0.2s to animate</span><span>© 2026 OFF FRAME</span></footer>
-<div id=eye hidden>◉</div>
-<dialog><h2>Add sound?</h2><p>Five sounds, shuffled. How many would you like to hear?</p><div id=choices></div><p>Some sounds start suddenly. Start at low volume.<br>Each sound starts after a 3–5 second pause.</p><button id=no>Stay silent</button></dialog>
-<section id=long hidden>Keep listening?　<button id=keep>Continue listening</button> <button id=skip>Next sound</button></section>
-<div id=cal hidden>Look at each dot and click it three times. <button id=cancel>Exit</button><button id=dot>3</button></div>
-<script src=p5.min.js></script><script src=webgazer.js></script><script src=app.js></script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Have a Look — A study in gaze &amp; sound</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>HAVE A <i>LOOK</i></h1>
+        <small>A STUDY IN<br>GAZE &amp; SOUND</small>
+        <nav>
+            <button id="cam">◎ Start eye tracking</button>
+            <button id="music">＋ Sound</button>
+            <button id="reset">Reset ↺</button>
+        </nav>
+    </header>
+
+    <main>
+        <figure id="warm">
+            <img class="photo" src="media/xiaoyu-xie-1G991HzGUzI-unsplash.webp" alt="Sunlit noticeboard">
+            <figcaption>01　/　AFTERGLOW</figcaption>
+        </figure>
+        <figure id="cold">
+            <img class="photo" src="media/dirtyface112-4yIdE0p5CZw-unsplash.webp" alt="Rooftop stairs">
+            <figcaption>02　/　HIGH NOON</figcaption>
+        </figure>
+    </main>
+
+    <img id="apple" class="obj" src="media/Red Apple - 960x1057.webp" alt="Apple">
+    <img id="star" class="obj" src="media/Golden Star - 960x960.webp" alt="Star">
+    <img id="moon" class="obj" src="media/Moon - 900x898.webp" alt="Moon">
+    <img id="runner" class="obj" src="media/Business Man - 1280x992.webp" alt="Runner">
+    <img id="face" class="obj" src="media/Man Faces - 1280x960.webp" alt="Observer">
+
+    <footer>
+        <span id="status">Pointer preview · Pass over to enlarge · Stay 0.2s to animate</span>
+        <span>© 2026 HAVE A LOOK</span>
+    </footer>
+
+    <div id="eye" hidden>◉</div>
+
+    <dialog>
+        <h2>Add sound?</h2>
+        <p>Five sounds, shuffled. How many would you like to hear?</p>
+        <div id="choices"></div>
+        <p>Some sounds start suddenly. Start at low volume.<br>Each sound starts after a 3–5 second pause.</p>
+        <button id="no">Stay silent</button>
+    </dialog>
+
+    <section id="long" hidden>
+        Keep listening?
+        <button id="keep">Continue listening</button>
+        <button id="skip">Next sound</button>
+    </section>
+
+    <div id="cal" hidden>
+        Look at each dot and click it three times.
+        <button id="cancel">Exit</button>
+        <button id="dot">3</button>
+    </div>
+
+    <script src="p5.min.js"></script>
+    <script src="webgazer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
