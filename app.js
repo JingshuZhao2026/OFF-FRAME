@@ -120,35 +120,67 @@ $('cam').onclick = async () => {
     seen = false
     $('cal').hidden = false
 
-    // Nine-point calibration
+    // 13-point calibration
+    const A = $('warm').getBoundingClientRect()
+    const B = $('cold').getBoundingClientRect()
+
+    // Original nine calibration points
+    const points = [17, 50, 85].flatMap(y =>
+      [12, 50, 88].map(x => [
+        innerWidth * x / 100,
+        innerHeight * y / 100
+      ])
+    )
+
+    // Additional points at interactive elements
+    points.push(
+      // Apple
+      [A.x + A.width * 0.33, A.y + A.height * 0.747],
+
+      // Star
+      [A.x + A.width * 0.79, A.y + A.height * 0.17],
+
+      // Running man
+      [B.x + B.width * 0.46, B.y + B.height * 0.34],
+
+      // Moon
+      [B.x + B.width * 0.854, B.y + B.height * 0.272]
+    )
+
     let i = 0
     let allowClick = 0
+
     function locate() {
       allowClick = performance.now() + (i % 3 === 0 ? 450 : 240)
-      $('dot').style.left = [12, 50, 88][Math.floor(i / 3) % 3] + '%'
-      $('dot').style.top = [17, 50, 85][Math.floor(i / 9)] + '%'
+
+      const [x, y] = points[Math.floor(i / 3)]
+
+      $('dot').style.left = x + 'px'
+      $('dot').style.top = y + 'px'
       $('dot').textContent = 3 - (i % 3)
     }
+
     locate()
+
     $('dot').onclick = () => {
       if (performance.now() < allowClick) return
+
       let r = $('dot').getBoundingClientRect()
-      webgazer.recordScreenPosition(r.x + r.width / 2, r.y + r.height / 2, 'click')
-      if (++i < 27) return locate()
+
+      webgazer.recordScreenPosition(
+        r.x + r.width / 2,
+        r.y + r.height / 2,
+        'click'
+      )
+
+      if (++i < points.length * 3) return locate()
+
       $('cal').hidden = true
       ready = true
       offered = false
       $('cam').textContent = 'Exit gaze'
       statusLine.textContent = 'Gaze · H to toggle eye · Stay 0.2s'
     }
-  } catch (e) {
-    statusLine.textContent = 'Camera unavailable · pointer preview'
-    console.warn(e)
-  }
-  $('cam').disabled = false
-}
-$('cancel').onclick = () => location.reload()
-
 // p5.js animation
 new p5((p) => {
   // Gaze duration in milliseconds
