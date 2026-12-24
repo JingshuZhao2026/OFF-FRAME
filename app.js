@@ -181,6 +181,14 @@ $('cam').onclick = async () => {
       $('cam').textContent = 'Exit gaze'
       statusLine.textContent = 'Gaze · H to toggle eye · Stay 0.2s'
     }
+  } catch (e) {
+    statusLine.textContent = 'Camera unavailable · pointer preview'
+    console.warn(e)
+  }
+  $('cam').disabled = false
+}
+$('cancel').onclick = () => location.reload()
+    
 // p5.js animation
 new p5((p) => {
   // Gaze duration in milliseconds
