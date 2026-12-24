@@ -1,5 +1,4 @@
 /* General settings */
-
 * {
   box-sizing: border-box;
 }
@@ -12,19 +11,13 @@ body {
   overflow: hidden;
 }
 
-header,
-footer,
-nav,
-main {
+header, footer, nav, main {
   display: flex;
   align-items: center;
 }
 
-
 /* Header */
-
-header,
-footer {
+header, footer {
   margin: 0 4vw;
   height: 12vh;
   border-bottom: 1px solid #393936;
@@ -44,17 +37,13 @@ i {
   color: #f8e461;
 }
 
-small,
-footer,
-figcaption {
+small, footer, figcaption {
   font: 11px monospace;
   letter-spacing: 0.1em;
   color: #b9b6ac;
 }
 
-
 /* Navigation and buttons */
-
 nav {
   margin-left: auto;
   gap: 7px;
@@ -69,10 +58,7 @@ button {
   cursor: pointer;
 }
 
-button:hover,
-button:focus-visible,
-#music,
-#dot {
+button:hover, button:focus-visible, #music, #dot {
   color: #111;
   background: #f8e461;
 }
@@ -82,9 +68,7 @@ button:focus-visible,
   color: #161616;
 }
 
-
 /* Main layout */
-
 main {
   height: 74vh;
   justify-content: center;
@@ -115,15 +99,12 @@ figcaption {
   top: calc(100% + 12px);
 }
 
-
 /* Interactive objects */
-
 .obj {
   width: 0;
 }
 
-.obj,
-#eye {
+.obj, #eye {
   position: fixed;
   pointer-events: none;
   user-select: none;
@@ -135,9 +116,7 @@ figcaption {
   filter: drop-shadow(0 0 7px #fffaba);
 }
 
-
 /* Face animation */
-
 #face {
   left: 59%;
   width: min(19vw, 24vh);
@@ -150,9 +129,7 @@ figcaption {
   transform: translate(-50%, 0);
 }
 
-
 /* Eye indicator */
-
 #eye {
   color: white;
   line-height: 13px;
@@ -164,12 +141,8 @@ figcaption {
   z-index: 9;
 }
 
-
 /* Sound selection */
-
-dialog,
-section,
-#cal {
+dialog, section, #cal {
   background: #151510;
   color: inherit;
   text-align: center;
@@ -195,9 +168,7 @@ p {
   margin: 4px;
 }
 
-
 /* Sound notification */
-
 section {
   position: fixed;
   bottom: 8%;
@@ -215,9 +186,7 @@ section {
   }
 }
 
-
 /* Eye tracking calibration */
-
 #cal {
   position: fixed;
   inset: 0;
@@ -230,9 +199,7 @@ section {
   padding: 10px 14px;
 }
 
-
 /* Footer */
-
 footer {
   position: fixed;
   bottom: 0;
@@ -244,11 +211,8 @@ footer {
   justify-content: space-between;
 }
 
-
 /* Responsive layout */
-
 @media (max-width: 760px) {
-
   small {
     display: none;
   }
@@ -262,8 +226,7 @@ footer {
     font-size: 11px;
   }
 
-  footer,
-  figcaption {
+  footer, figcaption {
     font-size: 8px;
   }
 
